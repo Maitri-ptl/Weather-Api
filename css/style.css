@@ -1,0 +1,25 @@
+body {
+    background: linear-gradient(135deg, #5f2c82, #8fdced);
+    font-family: 'Lucida Sans', 'Lucida Sans Regular', 'Lucida Grande', 'Lucida Sans Unicode', Geneva, Verdana, sans-serif;
+    font-style: italic;
+}
+
+.weather-card {
+    width: 350px;
+    background: #edb2e5;
+    border-radius: 20px;
+    box-shadow: 0 10px 30px #00000033;
+}
+
+#temp {
+    font-size: 50px;
+    font-weight: bold;
+}
+
+#description {
+    text-transform: capitalize;
+}
+
+#searchBtn{
+    color: #9c66c1;
+}
