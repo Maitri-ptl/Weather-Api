@@ -1,14 +1,80 @@
+*{
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body{
+margin:0;
+font-family:sans-serif;
+}
+
+.start-container{
+height:100vh;
+display:flex;
+flex-direction:column;
+justify-content:center;
+align-items:center;
+background:linear-gradient(180deg,#1d2b64,#4356e8,#93c0f3);
+color:white;
+text-align:center;
+}
+
+.weather-icon img{
+width:180px;
+margin-bottom:30px;
+animation:float 3s ease-in-out infinite;
+}
+
+.title{
+font-size:40px;
+font-weight:bold;
+}
+
+.title span{
+color:#f1c40f;
+}
+
+.start-btn{
+margin-top:30px;
+padding:12px 40px;
+border:none;
+border-radius:25px;
+background:#f1c40f;
+font-size:18px;
+font-weight:bold;
+cursor:pointer;
+transition:0.3s;
+}
+
+.start-btn:hover{
+transform:scale(1.1);
+}
+
+@keyframes float{
+0%{transform:translateY(0);}
+50%{transform:translateY(-15px);}
+100%{transform:translateY(0);}
+}
+
 body {
-    background: linear-gradient(135deg, #5f2c82, #8fdced);
+    background: url('https://images.pexels.com/photos/53594/blue-clouds-day-fluffy-53594.jpeg?cs=srgb&dl=pexels-pixabay-53594.jpg&fm=jpg'),#00000033 ;
     font-family: 'Lucida Sans', 'Lucida Sans Regular', 'Lucida Grande', 'Lucida Sans Unicode', Geneva, Verdana, sans-serif;
-    font-style: italic;
+    background-repeat: no-repeat;
+    background-size: cover;
+    background-position: center;
+}   
+
+nav{
+    background-color: #8aa9e795;
 }
 
 .weather-card {
     width: 350px;
-    background: #edb2e5;
+    background: #ffffff6a;
     border-radius: 20px;
     box-shadow: 0 10px 30px #00000033;
+    /* transition: all 0.3s ease; */
 }
 
 #temp {
@@ -21,5 +87,12 @@ body {
 }
 
 #searchBtn{
-    color: #9c66c1;
+    font-size: 20px;
+    color: #000;
+    border: 1px solid #000;
+}
+
+#city{
+    box-shadow: none;
+    border: 1px solid #000;
 }

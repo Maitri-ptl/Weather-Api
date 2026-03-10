@@ -15,23 +15,45 @@
 
 <body>
 
+    <div id="startPage" class="start-container">
+        <div class="weather-icon">
+            <img src="https://cdn-icons-png.flaticon.com/512/1146/1146869.png">
+        </div>
+        <h1 class="title">
+            Weather <span>ForeCasts</span>
+        </h1>
+        <button id="startBtn" class="start-btn">
+            Get Start
+        </button>
 
+    </div>
 
-    <div class="container d-flex justify-content-center align-items-center vh-100">
-        <div class="weather-card text-center p-4">
-            <h2 class="mb-3">Weather App</h2>
-            <div class="input-group mb-3">
-                <input type="text" id="city" class="form-control" placeholder="Search City">
-                <button class="btn" id="searchBtn">Search</button>
+    <div id="app" style="display: none;">
+        <nav class="navbar navbar-expand-lg navbar-dark">
+            <div class="container">
+                <a class="navbar-brand fw-bold" href="#">🌤 Weather App</a>
             </div>
+        </nav>
 
-            <div id="weatherResult">
-                <img id="icon" width="100">
-                <h1 id="temp"></h1>
-                <h4 id="cityName"></h4>
-                <p id="description"></p>
+        <div class="container d-flex justify-content-center align-items-center vh-100">
+            <div class="weather-card text-center p-4">
+                <h2 class="mb-3">Weather App</h2>
+                <div class="input-group mb-3">
+                    <input type="text" id="city" class="form-control" placeholder="Search City">
+                    <button class="btn" id="searchBtn">Search</button>
+                </div>
+
+                <div id="weatherResult">
+                    <img id="icon" width="100">
+                    <h1 id="temp"></h1>
+                    <h4 id="cityName"></h4>
+                    <p id="description"></p>
+                    <p id="humidity"></p>
+                    <p id="wind"></p>
+                </div>
             </div>
         </div>
+    </div>
 
     <!-- Bootstrap JavaScript Libraries -->
     <script src="https://cdn.jsdelivr.net/npm/@popperjs/core@2.11.8/dist/umd/popper.min.js"

@@ -1,6 +1,5 @@
 const apiKey = "c82f5225afd6c18ec4fdeba930fc2cb0"
 
-
 const cityInput = document.getElementById("city");
 const searchBtn = document.getElementById("searchBtn");
 
@@ -8,16 +7,37 @@ const temp = document.getElementById("temp");
 const cityName = document.getElementById("cityName");
 const description = document.getElementById("description");
 const icon = document.getElementById("icon");
+const humidity = document.getElementById("humidity");
+const wind = document.getElementById("wind");
+const startBtn = document.getElementById("startBtn");
+const startPage = document.getElementById("startPage");
+const weatherApp = document.getElementById("app");
 
+startBtn.addEventListener("click",()=>{
+
+startPage.style.display="none";
+weatherApp.style.display="block";
+
+});
 
 searchBtn.addEventListener("click", () => {
-    const city = cityInput.value;
-    if(city === ""){
+    const city = cityInput.value.trim();
+    if (city === "") {
         localStorage.removeItem("lastCity");
         clearWeather();
         return;
     }
     handleWeather(city);
+});
+
+cityInput.addEventListener("input", (e) => {
+
+    const value = e.target.value;
+    if (value === "") {
+        localStorage.removeItem("lastCity");
+        clearWeather();
+
+    }
 });
 
 
@@ -34,7 +54,7 @@ const handleWeather = async (city) => {
     catch (error) {
         alert("City not found");
         console.log(error);
-        
+
     }
 }
 
@@ -46,20 +66,24 @@ const displayWeather = (data) => {
     description.innerText = data.weather[0].description;
     const iconCode = data.weather[0].icon
     icon.src = `https://openweathermap.org/img/wn/${iconCode}@2x.png`;
+    humidity.innerText = `Humidity: ${data.main.humidity}%`;
+    wind.innerText = `Wind Speed: ${data.wind.speed} m/s`;
 
 }
 
 window.addEventListener("load", () => {
     const savedCity = localStorage.getItem("lastCity");
     if (savedCity) {
-        getWeather(savedCity);
+        handleWeather(savedCity);
     }
 });
 
-const clearWeather = ()=>{
+const clearWeather = () => {
     temp.innerText = "";
     cityName.innerText = "";
     description.innerText = "";
     icon.src = "";
+    humidity.innerText = "";
+    wind.innerText = "";
 
 }
